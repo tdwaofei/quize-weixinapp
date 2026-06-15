@@ -1,0 +1,343 @@
+@use '@/styles/variables.scss' as *;
+
+.pageContainer {
+  padding-bottom: 160rpx;
+}
+
+.header {
+  background: $color-bg-card;
+  margin: 0 (-$page-padding);
+  padding: $spacing-lg $page-padding;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  @include text-ellipsis;
+}
+
+.progressInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: $spacing-md;
+}
+
+.progressText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.progressValue {
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+}
+
+.progressBar {
+  height: 8rpx;
+  background: $color-divider;
+  border-radius: $radius-round;
+  margin-top: $spacing-sm;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: $color-bg-gradient;
+  border-radius: $radius-round;
+  transition: width $transition-base;
+}
+
+.saveStatus {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  text-align: right;
+  margin-top: $spacing-sm;
+}
+
+.questionContainer {
+  margin-top: $spacing-lg;
+}
+
+.questionCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.questionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+}
+
+.questionIndex {
+  background: $color-bg-gradient;
+  color: $color-text-white;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  padding: $spacing-xs $spacing-md;
+  border-radius: $radius-round;
+}
+
+.questionType {
+  font-size: $font-size-sm;
+  padding: $spacing-xs $spacing-md;
+  border-radius: $radius-round;
+}
+
+.typeSingle {
+  background: $color-progress-bg;
+  color: $color-primary;
+}
+
+.typeMultiple {
+  background: #fff4e6;
+  color: #ff7d00;
+}
+
+.typeTruefalse {
+  background: #f0fdf4;
+  color: #00b42a;
+}
+
+.questionText {
+  font-size: $font-size-lg;
+  color: $color-text-primary;
+  line-height: 1.7;
+  margin-bottom: $spacing-lg;
+  white-space: pre-wrap;
+}
+
+.optionsList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.optionItem {
+  padding: $spacing-md $spacing-lg;
+  background: $color-bg-page;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-md;
+  transition: all $transition-fast;
+  display: flex;
+  align-items: flex-start;
+}
+
+.optionItemActive {
+  background: $color-progress-bg;
+  border-color: $color-primary;
+}
+
+.optionLetter {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: $color-bg-card;
+  border: 2rpx solid $color-border;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-secondary;
+  margin-right: $spacing-md;
+  flex-shrink: 0;
+  line-height: 48rpx;
+  text-align: center;
+}
+
+.optionLetterActive {
+  background: $color-primary;
+  border-color: $color-primary;
+  color: $color-text-white;
+}
+
+.optionText {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  line-height: 1.6;
+  flex: 1;
+  padding-top: 6rpx;
+}
+
+.optionHint {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  margin-top: $spacing-sm;
+}
+
+.tfOptions {
+  display: flex;
+  gap: $spacing-md;
+}
+
+.tfButton {
+  @include button-reset;
+  flex: 1;
+  height: 120rpx;
+  background: $color-bg-page;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-md;
+  font-size: $font-size-lg;
+  color: $color-text-secondary;
+  font-weight: $font-weight-medium;
+  transition: all $transition-fast;
+}
+
+.tfButtonActive {
+  @include button-reset;
+  flex: 1;
+  height: 120rpx;
+  background: $color-progress-bg;
+  border: 2rpx solid $color-primary;
+  border-radius: $radius-md;
+  font-size: $font-size-lg;
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+}
+
+.bottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: $color-bg-card;
+  padding: $spacing-lg $page-padding;
+  padding-bottom: calc(#{$spacing-lg} + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.06);
+  display: flex;
+  gap: $spacing-md;
+}
+
+.autosaveButton {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-lg;
+  background: $color-bg-page;
+  color: $color-text-secondary;
+  border-radius: $radius-button;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  border: 2rpx solid $color-border;
+
+  &:active {
+    background: $color-bg-hover;
+  }
+}
+
+.submitButton {
+  @include button-reset;
+  flex: 2;
+  height: $button-height-lg;
+  background: $color-bg-gradient;
+  color: $color-text-white;
+  border-radius: $radius-button;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+
+  &:active {
+    opacity: 0.9;
+  }
+}
+
+.submitButtonDisabled {
+  @include button-reset;
+  flex: 2;
+  height: $button-height-lg;
+  background: $color-text-disabled;
+  color: $color-text-white;
+  border-radius: $radius-button;
+  font-size: $font-size-lg;
+}
+
+.resultModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: $page-padding * 2;
+}
+
+.resultCard {
+  background: $color-bg-card;
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  width: 100%;
+  max-width: 600rpx;
+  text-align: center;
+}
+
+.resultIcon {
+  font-size: 120rpx;
+  display: block;
+  margin-bottom: $spacing-md;
+}
+
+.resultTitle {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.resultScore {
+  font-size: 80rpx;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+  margin: $spacing-lg 0;
+}
+
+.resultDetail {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-lg;
+}
+
+.resultButton {
+  @include button-reset;
+  width: 100%;
+  height: $button-height-lg;
+  background: $color-bg-gradient;
+  color: $color-text-white;
+  border-radius: $radius-button;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+
+  &:active {
+    opacity: 0.9;
+  }
+}
+
+.loadingState {
+  text-align: center;
+  padding: $spacing-xl * 2 $page-padding;
+  color: $color-text-tertiary;
+  font-size: $font-size-md;
+}
+
+.stoppedNotice {
+  background: $color-wrong-bg;
+  border: 2rpx solid #fecaca;
+  color: $color-wrong;
+  padding: $spacing-md $spacing-lg;
+  border-radius: $radius-md;
+  text-align: center;
+  margin: $spacing-lg 0;
+  font-size: $font-size-md;
+}

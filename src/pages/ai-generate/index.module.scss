@@ -1,0 +1,235 @@
+@use '@/styles/variables.scss' as *;
+
+.pageContainer {
+  padding-bottom: 200rpx;
+  min-height: 100vh;
+  background: $color-bg-page;
+}
+
+.header {
+  padding: $spacing-lg $page-padding;
+  background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+  color: $color-text-white;
+  margin: 0 (-$page-padding) $spacing-lg;
+}
+
+.headerTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+}
+
+.headerSub {
+  font-size: $font-size-sm;
+  opacity: 0.9;
+  margin-top: $spacing-xs;
+}
+
+.section {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-md $spacing-lg;
+  margin: 0 $page-padding $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.sectionTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.required::before {
+  content: '*';
+  color: $color-error;
+  margin-right: 4rpx;
+}
+
+.input {
+  background: $color-bg-page;
+  border: 2rpx solid transparent;
+  border-radius: $radius-md;
+  padding: 20rpx 24rpx;
+  font-size: 32rpx;
+  color: $color-text-primary;
+  width: 100%;
+  min-height: 88rpx;
+  line-height: 1.5;
+  box-sizing: border-box;
+
+  &:focus {
+    border-color: $color-primary;
+    background: $color-bg-card;
+  }
+}
+
+.textarea {
+  @extend .input;
+  min-height: 160rpx;
+  height: 160rpx;
+  display: block;
+}
+
+.choiceRow {
+  display: flex;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
+}
+
+.choice {
+  flex: 1;
+  min-width: 140rpx;
+  padding: $spacing-md;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-md;
+  text-align: center;
+  background: $color-bg-page;
+  transition: all $transition-fast;
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.choiceActive {
+  border-color: $color-primary;
+  background: $color-progress-bg;
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}
+
+.choiceIcon {
+  font-size: 40rpx;
+  display: block;
+  margin-bottom: $spacing-xs;
+}
+
+.countGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-sm;
+}
+
+.countItem {
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  padding: $spacing-sm;
+  text-align: center;
+}
+
+.countLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-xs;
+}
+
+.countInput {
+  width: 100%;
+  text-align: center;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  background: transparent;
+  border: none;
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+.formStatus {
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  margin: $spacing-md 0;
+  font-size: $font-size-sm;
+  text-align: center;
+}
+
+.formStatusError {
+  background: $color-wrong-bg;
+  color: $color-error;
+}
+
+.formStatusLoading {
+  background: $color-progress-bg;
+  color: $color-primary;
+}
+
+.formStatusSuccess {
+  background: $color-correct-bg;
+  color: $color-correct;
+}
+
+.bottomBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: $spacing-md $page-padding;
+  background: $color-bg-card;
+  box-shadow: $shadow-popup;
+  display: flex;
+  gap: $spacing-md;
+  padding-bottom: calc(#{$spacing-md} + env(safe-area-inset-bottom));
+}
+
+.bottomBtn {
+  flex: 1;
+  height: $button-height-lg;
+  border-radius: $radius-button;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  @include flex-center;
+  border: none;
+
+  &:active {
+    opacity: 0.9;
+  }
+
+  &::after {
+    border: none;
+  }
+}
+
+.btnSecondary {
+  background: $color-bg-page;
+  color: $color-text-primary;
+  border: 2rpx solid $color-border;
+}
+
+.btnPrimary {
+  background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+  color: $color-text-white;
+}
+
+.btnSuccess {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: $color-text-white;
+}
+
+.previewContainer {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  margin: 0 $page-padding $spacing-md;
+  box-shadow: $shadow-card;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.previewTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-sm;
+}
+
+.markdown {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  line-height: $line-height-loose;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

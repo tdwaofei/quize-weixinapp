@@ -1,0 +1,224 @@
+@use '@/styles/variables.scss' as *;
+
+.pageContainer {
+  padding-bottom: $spacing-xl;
+}
+
+.header {
+  background: $color-bg-gradient;
+  padding: $spacing-xl $page-padding;
+  margin: 0 (-$page-padding);
+  color: $color-text-white;
+}
+
+.welcomeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.welcomeText {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+}
+
+.roleTag {
+  background: rgba(255, 255, 255, 0.25);
+  padding: $spacing-xs $spacing-md;
+  border-radius: $radius-round;
+  font-size: $font-size-sm;
+}
+
+.statsRow {
+  display: flex;
+  margin-top: $spacing-lg;
+  gap: $spacing-md;
+}
+
+.statCard {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  text-align: center;
+}
+
+.statNumber {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  display: block;
+}
+
+.statLabel {
+  font-size: $font-size-sm;
+  opacity: 0.9;
+  margin-top: $spacing-xs;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin: $spacing-xl 0 $spacing-md;
+}
+
+.questionCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+    box-shadow: $shadow-card-hover;
+  }
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-md;
+}
+
+.questionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  flex: 1;
+  @include text-ellipsis-multi(2);
+}
+
+.statusBadge {
+  font-size: $font-size-xs;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $radius-round;
+  margin-left: $spacing-md;
+  white-space: nowrap;
+}
+
+.statusInProgress {
+  background: $color-progress-bg;
+  color: $color-primary;
+}
+
+.statusCompleted {
+  background: $color-correct-bg;
+  color: $color-correct;
+}
+
+.statusStopped {
+  background: $color-wrong-bg;
+  color: $color-wrong;
+}
+
+.statusNotStarted {
+  background: $color-bg-page;
+  color: $color-text-tertiary;
+}
+
+.cardInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.infoItem {
+  display: flex;
+  align-items: center;
+}
+
+.progressBar {
+  height: 12rpx;
+  background: $color-divider;
+  border-radius: $radius-round;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  height: 12rpx;
+  background: $color-bg-gradient;
+  border-radius: $radius-round;
+  transition: width $transition-base;
+}
+
+.progressText {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  margin-top: $spacing-sm;
+  text-align: right;
+}
+
+.scoreRow {
+  display: flex;
+  justify-content: space-between;
+  margin-top: $spacing-md;
+  padding-top: $spacing-md;
+  border-top: 1rpx solid $color-divider;
+}
+
+.scoreItem {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+}
+
+.scoreValue {
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+}
+
+.emptyState {
+  text-align: center;
+  padding: $spacing-xl * 2 $page-padding;
+}
+
+.emptyIcon {
+  font-size: 120rpx;
+  opacity: 0.3;
+}
+
+.emptyText {
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+  margin-top: $spacing-md;
+}
+
+.loginPrompt {
+  text-align: center;
+  padding: $spacing-xl * 2 $page-padding;
+}
+
+.promptTitle {
+  font-size: $font-size-lg;
+  color: $color-text-primary;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-md;
+}
+
+.promptText {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-xl;
+}
+
+.loginButton {
+  @include button-reset;
+  display: inline-block;
+  padding: 0 $spacing-xl;
+  height: $button-height-lg;
+  background: $color-bg-gradient;
+  color: $color-text-white;
+  border-radius: $radius-button;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+
+  &:active {
+    opacity: 0.9;
+  }
+}
