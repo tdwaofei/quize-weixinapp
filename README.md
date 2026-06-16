@@ -141,9 +141,21 @@ A: `.gitignore` 已排除 `dist`、`node_modules`、`.swc` 等构建产物。若
 
 ## 与后端仓库的关系
 
-- 前端仓库：本项目（`ejfquziapp`）
-- 后端仓库：`exam_system`（Flask，Docker 运行，端口 5000，前端通过 nginx 反代访问）
+后端（含 Web 端前端 + Python Flask 后端）在另一个仓库：
+
+**<https://github.com/tdwaofei/quize-together.git>**
+
+```
+quize-together/           ← 后端仓库
+├─ app/                   ← Flask 后端（API 服务）
+├─ app/ui/                ← Web 前端页面
+├─ deploy/                ← Nginx、Docker 部署脚本
+└─ Dockerfile             ← 容器化部署
+```
+
+- 前端仓库：本项目（`ejfquziapp`）—— **微信小程序**
+- 后端仓库：`quize-together` —— **Web 端 + Flask API**
 - 本地 Docker 映射：`127.0.0.1:5000` → 后端 Flask
 - 生产公网：`https://quize.ejfluck.cloud` → nginx → `127.0.0.1:5000`
 
-后端仓库独立部署和管理，两者通过 API 解耦。
+前后端通过 API 解耦，各自独立部署和管理。要跑起来，需要两个仓库都准备好。
